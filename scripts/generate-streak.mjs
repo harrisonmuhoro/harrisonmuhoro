@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 
 const username = process.env.GITHUB_USERNAME || "harrisonmuhoro";
 const token = process.env.GITHUB_TOKEN;
-const timezone = "Africa/Nairobi";
+const timezone = "Africa/Nairobi"; // Contribution dates are evaluated against Kenya local date.
 
 if (!token) throw new Error("GITHUB_TOKEN is required.");
 
