@@ -90,7 +90,7 @@ for (const day of days) {
   const isConsecutive = previousDate && dateAtOffset(previousDate, 1) === day.date;
 
   if (day.count > 0) {
-    if (!isConsecutive) {
+    if (runningStreak === 0 || !isConsecutive) {
       runningStreak = 0;
       runningStartDate = day.date;
     }
