@@ -82,14 +82,25 @@ while ((counts.get(activeDate) || 0) > 0) {
 let longestStreak = 0;
 let runningStreak = 0;
 let previousDate = null;
+let runningStartDate = null;
+let longestStartDate = null;
+let longestEndDate = null;
 for (const day of days) {
   if (day.count > 0) {
-    runningStreak = previousDate && dateAtOffset(previousDate, 1) === day.date
-      ? runningStreak + 1
-      : 1;
-    longestStreak = Math.max(longestStreak, runningStreak);
+    if (previousDate && dateAtOffset(previousDate, 1) === day.date) {
+      runningStreak += 1;
+    } else {
+      runningStreak = 1;
+      runningStartDate = day.date;
+    }
+    if (runningStreak > longestStreak) {
+      longestStreak = runningStreak;
+      longestStartDate = runningStartDate;
+      longestEndDate = day.date;
+    }
   } else {
     runningStreak = 0;
+    runningStartDate = null;
   }
   previousDate = day.date;
 }
@@ -103,27 +114,32 @@ const dateLabel = (value) => new Intl.DateTimeFormat("en", {
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="185" viewBox="0 0 495 185" role="img" aria-labelledby="title desc">
   <title id="title">Harrison Muhoro's GitHub contribution streak</title>
-  <desc id="desc">${currentStreak} day current streak, ${longestStreak} day longest streak, ${total} contributions in the last year. Dates evaluated in ${timezone}.</desc>
+  <desc id="desc">${total} contributions in the last year, a ${currentStreak} day current streak, and a ${longestStreak} day longest streak. Updated in ${timezone}.</desc>
   <rect width="495" height="185" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <g font-family="Segoe UI, Ubuntu, Arial, sans-serif" text-anchor="middle">
-    <text x="247.5" y="30" fill="#58a6ff" font-size="17" font-weight="700">GitHub Contribution Streak</text>
-    <g fill="#c9d1d9">
-      <text x="95" y="83" font-size="31" font-weight="700">${currentStreak}</text>
-      <text x="247.5" y="83" font-size="31" font-weight="700">${longestStreak}</text>
-      <text x="400" y="83" font-size="31" font-weight="700">${total}</text>
-      <text x="95" y="108" font-size="12">Current streak</text>
-      <text x="247.5" y="108" font-size="12">Longest streak (year)</text>
-      <text x="400" y="108" font-size="12">Contributions (year)</text>
+  <g font-family="Segoe UI, Ubuntu, Arial, sans-serif">
+    <line x1="165" y1="28" x2="165" y2="145" stroke="#6e7681" stroke-width="1.5"/>
+    <line x1="330" y1="28" x2="330" y2="145" stroke="#6e7681" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="82" y="76" fill="#1683ff" font-size="27" font-weight="700">${total}</text>
+      <text x="82" y="103" fill="#2878d8" font-size="12">Total Contributions</text>
+      <text x="82" y="126" fill="#6e9a9a" font-size="10">Last 12 months</text>
     </g>
-    <g fill="#8b949e" font-size="10">
-      <text x="95" y="132">${currentStreak ? `Through ${dateLabel(streakEndDate)}` : "No active streak today"}</text>
-      <text x="247.5" y="132">Last 12 months</text>
-      <text x="400" y="132">GitHub contribution calendar</text>
+    <g>
+      <circle cx="247.5" cy="71" r="40" fill="none" stroke="#123e78" stroke-width="5"/>
+      <circle cx="247.5" cy="71" r="40" fill="none" stroke="#087cff" stroke-width="5" stroke-linecap="round" stroke-dasharray="224 252" transform="rotate(-90 247.5 71)"/>
+      <path d="M247.5 20 C240 28 244 34 247.5 36 C251 33 253 28 250 23 C260 31 258 42 249 45 C239 45 235 35 242 28 C241 34 244 36 247.5 36" fill="none" stroke="#1683ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="247.5" y="79" fill="#1683ff" font-size="26" font-weight="700" text-anchor="middle">${currentStreak}</text>
+      <text x="247.5" y="112" fill="#1683ff" font-size="12" font-weight="700" text-anchor="middle">Current Streak</text>
+      <text x="247.5" y="135" fill="#6e9a9a" font-size="10" text-anchor="middle">${currentStreak ? `${dateLabel(activeDate)} - ${dateLabel(streakEndDate)}` : "No active streak"}</text>
     </g>
-    <text x="247.5" y="163" fill="#6e7681" font-size="10">Updated ${new Intl.DateTimeFormat("en", { timeZone: timezone, dateStyle: "medium", timeStyle: "short" }).format(now)} · ${timezone}</text>
+    <g text-anchor="middle">
+      <text x="412" y="76" fill="#1683ff" font-size="27" font-weight="700">${longestStreak}</text>
+      <text x="412" y="103" fill="#2878d8" font-size="12">Longest Streak</text>
+      <text x="412" y="126" fill="#6e9a9a" font-size="10">${longestStartDate ? `${dateLabel(longestStartDate)} - ${dateLabel(longestEndDate)}` : "No streak recorded"}</text>
+    </g>
+    <text x="247.5" y="169" fill="#6e7681" font-size="10" text-anchor="middle">Updated ${new Intl.DateTimeFormat("en", { timeZone: timezone, dateStyle: "medium", timeStyle: "short" }).format(now)} · ${timezone}</text>
   </g>
-</svg>
-`;
+</svg>`;
 
 await writeFile("profile/streak.svg", svg, "utf8");
 console.log(`Generated streak card: current=${currentStreak}, longest=${longestStreak}, total=${total}, date=${today} (${timezone})`);
