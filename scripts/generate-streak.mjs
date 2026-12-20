@@ -69,7 +69,6 @@ const contributionQuery = `
 
 // Fetch the account's full contribution history in <=365-day windows.
 const allDays = [];
-let total = 0;
 let windowStart = new Date(accountCreatedAt);
 while (windowStart < now) {
   const windowEnd = new Date(Math.min(
@@ -83,7 +82,6 @@ while (windowStart < now) {
   });
   const calendar = data.user?.contributionsCollection?.contributionCalendar;
   if (!calendar) throw new Error("GitHub did not return a contribution calendar.");
-  total += calendar.totalContributions;
   allDays.push(...calendar.weeks.flatMap((week) => week.contributionDays));
   windowStart = new Date(windowEnd.getTime() + 1000);
 }
@@ -94,6 +92,7 @@ const days = [...new Map(
     count: day.contributionCount,
   }]),
 ).values()].sort((a, b) => a.date.localeCompare(b.date));
+const total = days.reduce((sum, day) => sum + day.count, 0);
 
 const counts = new Map(days.map((day) => [day.date, day.count]));
 const dateAtOffset = (date, offset) => {
