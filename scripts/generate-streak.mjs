@@ -85,14 +85,18 @@ let previousDate = null;
 let runningStartDate = null;
 let longestStartDate = null;
 let longestEndDate = null;
+
 for (const day of days) {
+  const isConsecutive = previousDate && dateAtOffset(previousDate, 1) === day.date;
+
   if (day.count > 0) {
-    if (previousDate && dateAtOffset(previousDate, 1) === day.date) {
-      runningStreak += 1;
-    } else {
-      runningStreak = 1;
+    if (!isConsecutive) {
+      runningStreak = 0;
       runningStartDate = day.date;
     }
+
+    runningStreak += 1;
+
     if (runningStreak > longestStreak) {
       longestStreak = runningStreak;
       longestStartDate = runningStartDate;
@@ -102,6 +106,7 @@ for (const day of days) {
     runningStreak = 0;
     runningStartDate = null;
   }
+
   previousDate = day.date;
 }
 
