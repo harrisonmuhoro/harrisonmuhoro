@@ -72,6 +72,7 @@ const dateAtOffset = (date, offset) => {
 };
 
 let activeDate = counts.get(today) > 0 ? today : dateAtOffset(today, -1);
+const streakEndDate = activeDate;
 let currentStreak = 0;
 while ((counts.get(activeDate) || 0) > 0) {
   currentStreak += 1;
@@ -111,12 +112,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="185" vi
       <text x="247.5" y="83" font-size="31" font-weight="700">${longestStreak}</text>
       <text x="400" y="83" font-size="31" font-weight="700">${total}</text>
       <text x="95" y="108" font-size="12">Current streak</text>
-      <text x="247.5" y="108" font-size="12">Longest streak</text>
+      <text x="247.5" y="108" font-size="12">Longest streak (year)</text>
       <text x="400" y="108" font-size="12">Contributions (year)</text>
     </g>
     <g fill="#8b949e" font-size="10">
-      <text x="95" y="132">${currentStreak ? `Through ${dateLabel(today)}` : "No active streak today"}</text>
-      <text x="247.5" y="132">All-time in queried year</text>
+      <text x="95" y="132">${currentStreak ? `Through ${dateLabel(streakEndDate)}` : "No active streak today"}</text>
+      <text x="247.5" y="132">Last 12 months</text>
       <text x="400" y="132">GitHub contribution calendar</text>
     </g>
     <text x="247.5" y="163" fill="#6e7681" font-size="10">Updated ${new Intl.DateTimeFormat("en", { timeZone: timezone, dateStyle: "medium", timeStyle: "short" }).format(now)} · ${timezone}</text>
