@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="185" viewBox="0 0 495 185" role="img" aria-labelledby="title desc">
+  <title id="title">Harrison Muhoro's GitHub contribution streak</title>
+  <desc id="desc">12 day current streak, 13 day longest streak, 776 contributions in the last year. Dates evaluated in Africa/Nairobi.</desc>
+  <rect width="495" height="185" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <g font-family="Segoe UI, Ubuntu, Arial, sans-serif" text-anchor="middle">
+    <text x="247.5" y="30" fill="#58a6ff" font-size="17" font-weight="700">GitHub Contribution Streak</text>
+    <g fill="#c9d1d9">
+      <text x="95" y="83" font-size="31" font-weight="700">12</text>
+      <text x="247.5" y="83" font-size="31" font-weight="700">13</text>
+      <text x="400" y="83" font-size="31" font-weight="700">776</text>
+      <text x="95" y="108" font-size="12">Current streak</text>
+      <text x="247.5" y="108" font-size="12">Longest streak (year)</text>
+      <text x="400" y="108" font-size="12">Contributions (year)</text>
+    </g>
+    <g fill="#8b949e" font-size="10">
+      <text x="95" y="132">Through Dec 20</text>
+      <text x="247.5" y="132">Last 12 months</text>
+      <text x="400" y="132">GitHub contribution calendar</text>
+    </g>
+    <text x="247.5" y="163" fill="#6e7681" font-size="10">Updated Dec 20, 2026, 11:45 AM · Africa/Nairobi</text>
+  </g>
+</svg>
