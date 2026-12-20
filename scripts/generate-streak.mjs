@@ -130,7 +130,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="185" vi
       <path d="M247.5 20 C240 28 244 34 247.5 36 C251 33 253 28 250 23 C260 31 258 42 249 45 C239 45 235 35 242 28 C241 34 244 36 247.5 36" fill="none" stroke="#1683ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="247.5" y="79" fill="#1683ff" font-size="26" font-weight="700" text-anchor="middle">${currentStreak}</text>
       <text x="247.5" y="112" fill="#1683ff" font-size="12" font-weight="700" text-anchor="middle">Current Streak</text>
-      <text x="247.5" y="135" fill="#6e9a9a" font-size="10" text-anchor="middle">${currentStreak ? `${dateLabel(activeDate)} - ${dateLabel(streakEndDate)}` : "No active streak"}</text>
+      <text x="247.5" y="135" fill="#6e9a9a" font-size="10" text-anchor="middle">${currentStreak ? `${dateLabel(dateAtOffset(streakEndDate, -(currentStreak - 1)))} - ${dateLabel(streakEndDate)}` : "No active streak"}</text>
     </g>
     <g text-anchor="middle">
       <text x="412" y="76" fill="#1683ff" font-size="27" font-weight="700">${longestStreak}</text>
