@@ -1,6 +1,12 @@
 name: Update GitHub streak card
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate-streak.mjs"
+      - ".github/workflows/update-streak.yml"
   workflow_dispatch:
   schedule:
     # 00:30 East Africa Time (UTC+3), every day
