@@ -277,8 +277,8 @@ These checks are configured in the repositories; their presence does not imply t
   <a href="https://github.com/harrisonmuhoro">
     <img src="./profile/stats.svg" alt="Harrison Muhoro's GitHub statistics and dynamic performance grade" />
   </a>
-  <a href="https://streak-stats.demolab.com/?user=harrisonmuhoro&theme=transparent&hide_border=true">
-    <img src="https://streak-stats.demolab.com/?user=harrisonmuhoro&theme=transparent&hide_border=true" alt="Harrison Muhoro's GitHub contribution streak" />
+  <a href="https://github.com/harrisonmuhoro/harrisonmuhoro/actions/workflows/update-streak.yml">
+    <img src="./profile/streak.svg" alt="Harrison Muhoro's GitHub contribution streak, updated daily by GitHub Actions" />
   </a>
 </p>
 
